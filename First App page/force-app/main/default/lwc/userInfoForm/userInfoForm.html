@@ -1,0 +1,31 @@
+<template>
+    <h2>User Info Form</h2>
+
+    <template if:false={submitted}>
+        <label>
+            Name:
+            <input type="text" name="name" value={name} oninput={handleChange}/>
+        </label>
+        <br/>
+
+        <label>
+            Surname:
+            <input type="text" name="surname" value={surname} oninput={handleChange}/>
+        </label>
+        <br/>
+
+        <label>
+            Favorite Color:
+            <input type="text" name="favoriteColor" value={favoriteColor} oninput={handleChange}/>
+        </label>
+        <br/>
+
+        <button onclick={handleSubmit}>Submit</button>
+    </template>
+
+    <template if:true={submitted}>
+        <p><strong>My name is:</strong> {name}</p>
+        <p><strong>Surname is:</strong> {surname}</p>
+        <p><strong>Favorite color is:</strong> {favoriteColor}</p>
+    </template>
+</template>
